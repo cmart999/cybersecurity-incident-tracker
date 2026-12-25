@@ -5,12 +5,28 @@ const app = express();
 app.use(express.json());
 
 const PORT = 3000;
+const incidents = [
+    {
+        id: 1,
+        title: "Phishing Email",
+        description: "Employee received a suspicious email requesting login credentials.",
+        severity: "High",
+        status: "Open"
+    },
+    {
+        id: 2,
+        title: "Malware Detected", 
+        description: "Antivirus software detected malware on a company workstation.",
+        severity: "Critical",
+        status: "Investigating",
+    }
+];
 
 app.get("/", (req, res) => {
     res.send("Cybersecurity Incident Tracker API is running!");
 });
 app.get("/api/incidents", (req, res) => {
-    res.json([]);
+    res.json(incidents);
 });
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
