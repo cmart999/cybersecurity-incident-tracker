@@ -28,6 +28,11 @@ app.get("/", (req, res) => {
 app.get("/api/incidents", (req, res) => {
     res.json(incidents);
 });
+app.post("/api/incidents", (req, res) => {
+    res.json({
+        message: "POST request received successfully"
+    });
+});
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
