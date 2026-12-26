@@ -29,8 +29,11 @@ app.get("/api/incidents", (req, res) => {
     res.json(incidents);
 });
 app.post("/api/incidents", (req, res) => {
+    const newIncident = req.body;
+
     res.json({
-        message: "POST request received successfully"
+        message: "Incident data received!",
+        incident: newIncident
     });
 });
 app.listen(PORT, () => {
