@@ -31,10 +31,20 @@ app.get("/api/incidents", (req, res) => {
 app.post("/api/incidents", (req, res) => {
     const newIncident = req.body;
 
-    res.json({
-        message: "Incident data received!",
+    if (!newIncident || typeof newIncident !== "object" ||
+Array.isArray(newIncident)) {
+        return res.status(400).json({ message: "Invalid incident data."
+});
+    }
+
+    newIncident.id = incidents.length + 1;
+
+    incidents.push(newIncident);
+
+    res.status(201).json({
+        message: "Incident created successfully!",
         incident: newIncident
-    });
+    });   
 });
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
