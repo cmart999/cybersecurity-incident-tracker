@@ -36,6 +36,19 @@ Array.isArray(newIncident)) {
         return res.status(400).json({ message: "Invalid incident data."
 });
     }
+    if (
+        typeof newIncident.title !== "string" ||
+        !newIncident.title.trim() ||
+        typeof newIncident.description !== "string" ||
+        !newIncident.description.trim() ||
+        !["Low", "Medium", "High", "Critical"].includes(newIncident.severity)
+    ||
+        !["Open", "Investigating", "Resolved"].includes(newIncident.status)
+    ) {
+        return res.status(400).json({
+            message: "Invalid or missing incident fields."
+        });
+    }
 
     newIncident.id = incidents.length + 1;
 
